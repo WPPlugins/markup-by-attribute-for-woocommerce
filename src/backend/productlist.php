@@ -1,6 +1,7 @@
 <?php
 /**
  * Product Attributes Display Handler for Markup by Attribute
+ *
  * This class handles the display and filtering of product attributes in the WooCommerce product list.
  *
  * @package markup-by-attribute-for-woocommerce
@@ -29,7 +30,7 @@ class MT2MBA_BACKEND_PRODUCTLIST {
     public function on_loaded() {
         // Add filter to modify product columns
         add_filter('manage_edit-product_columns', array($this, 'modify_product_columns'), 20);
-        // Add action to populate the custom attribute column
+        // Add action to populate attribute column
         add_action('manage_product_posts_custom_column', array($this, 'populate_attributes_column'), 10, 2);
         // Add action to include custom CSS
         add_action('admin_head', array($this, 'add_custom_styling'));
@@ -38,36 +39,45 @@ class MT2MBA_BACKEND_PRODUCTLIST {
     }
 
     /**
-     * Modify the columns in the product list table.
+     * Modify the columns in the product list table if 'product_attributes' column doesn't exist.
      *
-     * @param   array   $columns    Existing columns
-     * @return  array               Modified columns
+     * @param   array   $columns    Existing columns.
+     * @return  array               Modified columns.
      */
     public function modify_product_columns($columns) {
+        // Check if 'product_attributes' column already exists
+        if (isset($columns['product_attributes'])) {
+            return $columns; // Return unmodified if the column already exists
+        }
+        // Insert attributes column after the product tag column
         $new_columns = array();
-        foreach ($columns as $key => $column) { // Parse through columns
+        foreach ($columns as $key => $column) {
             $new_columns[$key] = $column;
-            if ($key === 'product_tag') {       // Insert attribute column after the product tag column
+            if ($key === 'product_tag') {
                 $new_columns['product_attributes'] = __('Attributes', 'markup-by-attribute');
             }
         }
-        return $new_columns;
-    }
-
+        // If we couldn't insert after 'product_tag', add it to the end
+        if (!isset($columns['product_attributes'])) {
+            $new_columns['product_attributes'] = __('Attributes', 'markup-by-attribute');
+        }
+		return $new_columns;
+}
     /**
      * Populate the custom attributes column.
      *
-     * @param   string  $column     Name of the column to display
-     * @param   int     $post_id    ID of the current product
+     * @param   string  $column     Name of the column to display.
+     * @param   int     $post_id    ID of the current product.
      */
     public function populate_attributes_column($column, $post_id) {
-        if ('product_attributes' === $column) {         // If the product_attribute column
+        if ('product_attributes' === $column) {
             $product = wc_get_product($post_id);
-            $attributes = $product->get_attributes();   // Get the array of product attributes
+            $attributes = $product->get_attributes();
     
-            if (!empty($attributes)) {                      // If the array is not null
+            if (!empty($attributes)) {
                 $output = array();
-                foreach ($attributes as $attribute) {       // build a list of product attributes
+                foreach ($attributes as $attribute) {
+					// Get the name of the attribute
                     if ($attribute->is_taxonomy()) {
                         $attribute_name = wc_attribute_label($attribute->get_name());
                         $taxonomy = $attribute->get_name();
@@ -75,26 +85,23 @@ class MT2MBA_BACKEND_PRODUCTLIST {
                         $attribute_name = $attribute->get_name();
                         $taxonomy = sanitize_title($attribute_name);
                     }
-                    
                     // Create a filter URL for each attribute
                     $filter_url = add_query_arg(array(
                         'filter_product_attribute' => $taxonomy,
                         'post_type' => 'product'
                     ), admin_url('edit.php'));
-                    
                     // Create a clickable link for each attribute
                     $output[] = '<a href="' . esc_url($filter_url) . '">' . esc_html($attribute_name) . '</a>';
                 }
                 echo implode(', ', $output);
-            } else {                                        // If no attributes
-                echo '–';                                   // just echo a dash
+            } else {
+                echo '<span class="na">–</span>';
             }
         }
     }
 
     /**
-     * Add custom CSS for styling the product list table
-     * to fit the Attributes column in the table
+     * Add custom CSS for styling the product list table.
      */
     public function add_custom_styling() {
         echo '<style>
@@ -113,8 +120,7 @@ class MT2MBA_BACKEND_PRODUCTLIST {
 
     /**
      * Filter products by attribute in the admin product list.
-     *
-     * @param   WP_Query    $query  The WordPress query object
+     * @param	WP_Query	$query	The WordPress query object.
      */
     public function filter_products_by_attribute($query) {
         global $typenow, $wp_query;

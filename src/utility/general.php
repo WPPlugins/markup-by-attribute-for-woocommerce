@@ -145,6 +145,7 @@ class MT2MBA_UTILITY_GENERAL
             define('MT2MBA_DESC_BEHAVIOR', $settings->get_desc_behavior());
             define('MT2MBA_DROPDOWN_BEHAVIOR', $settings->get_dropdown_behavior());
             define('MT2MBA_SALE_PRICE_MARKUP', $settings->get_sale_price_markup());
+            define('MT2MBA_SHOW_ATTRB_LIST', $settings->get_show_attrb_list());
             define('MT2MBA_ROUND_MARKUP', $settings->get_round_markup());
             define('MT2MBA_HIDE_BASE_PRICE', $settings->get_hide_base_price());
             define('MT2MBA_CURRENCY_SYMBOL', get_woocommerce_currency_symbol(get_woocommerce_currency()));

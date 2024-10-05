@@ -9,14 +9,14 @@ Contributors:           MarkTomlinson
 Donate link:            https://www.paypal.me/MT2Dev/5
 License:                GPLv3
 License URI:            https://www.gnu.org/licenses/gpl-3.0.html
-Version:                3.13.1
-Build:                  202428.01
+Version:                3.13.2
+Build:                  202428.02
 Stable tag:             trunk
 Tested up to:           6.6
 Requires at least:      4.6
 PHP tested up to:       8.3.9
 Requires PHP:           5.6
-WC tested up to:        9.0.2
+WC tested up to:        9.1.1
 WC requires at least:   3.0
 MySQL tested up to:     8.0.37
 
@@ -132,6 +132,10 @@ If you use Markup by Attribute and want to see me continuing support for it, I e
 7. The settings page allows configuration of how the markup is displayed.
 
 == Changelog ==
+
+= 3.13.2 =
+Build 202428.02
+* FEATURE: Added a column for the attributes to the 'All Products' page. Can also filter on the individual attributes. This will make finding products whose markups have changed much easier. Column can be added or removed on the WooCommerce>>Settings>>Markup-by-Attribute page.
 
 = 3.13.1 =
 Build 202428.01

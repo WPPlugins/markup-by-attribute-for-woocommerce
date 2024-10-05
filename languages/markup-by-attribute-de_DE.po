@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Markup by Attribute for WooCommerce - MTB2 Tech\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-04-17 00:43+0000\n"
-"PO-Revision-Date: 2020-04-18 17:38+0000\n"
+"PO-Revision-Date: 2024-07-12 05:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.3.3; wp-5.4"
+"X-Loco-Version: 2.6.10; wp-6.6-RC3"
 
 #: markup-by-attribute-for-woocommerce.php:55
 msgid "Markup by Attribute"
@@ -81,7 +81,7 @@ msgstr ""
 
 #: src/backend/term.php:44
 msgid "Add Markup to Name?"
-msgstr ""
+msgstr "Markup zum Namen hinzufügen?"
 
 #: src/backend/term.php:45
 msgid ""
@@ -89,6 +89,9 @@ msgid ""
 "down box is overwritten by another plugin or theme and markup is no longer "
 "visible."
 msgstr ""
+"Benennen Sie das Attribut um, um die Marge einzuschließen. Häufig "
+"erforderlich, wenn das Options-Dropdown-Feld von einem anderen Plugin oder "
+"Theme überschrieben wird und die Marge nicht mehr sichtbar ist."
 
 #: src/backend/term.php:47
 msgid "(Add"
